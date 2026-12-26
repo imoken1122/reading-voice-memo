@@ -33,7 +33,7 @@ struct LiveSpeechSmoke {
         let text = try await LiveSpeech.transcribe(stream) { _, draft in
             if !captureStopped && !draft.isEmpty { provisionalWhileRecording = true }
         }
-        await playback.value
+        try await playback.value
         precondition(provisionalWhileRecording, "Expected provisional text before capture stopped.")
         precondition(!text.isEmpty)
         print("Received provisional text during input.")
