@@ -49,9 +49,9 @@ enum LiveSpeech {
         let transcriber = SpeechTranscriber(locale: locale, preset: .progressiveTranscription)
         let analyzer = SpeechAnalyzer(modules: [transcriber])
         guard let format = await SpeechAnalyzer.bestAvailableAudioFormat(
-            compatibleWith: [transcriber], considering: RecordingWriter.format)
+            compatibleWith: [transcriber], considering: LiveCapture.format)
         else { throw LiveSpeechError.incompatibleFormat }
-        let convert = try PCMConverter(from: RecordingWriter.format, to: format)
+        let convert = try PCMConverter(from: LiveCapture.format, to: format)
         let (inputs, input) = AsyncStream.makeStream(of: AnalyzerInput.self)
         try await analyzer.prepareToAnalyze(in: format)
         onReady()

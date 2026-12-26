@@ -3,11 +3,11 @@
 <plist version="1.0">
 <dict>
   <key>CFBundleIdentifier</key><string>local.reading-voice-memo.menubar</string>
-  <key>CFBundleName</key><string>音声読書メモ</string>
+  <key>CFBundleName</key><string>ReadingVoiceMemo</string>
   <key>CFBundleExecutable</key><string>ReadingVoiceMemo</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>LSMinimumSystemVersion</key><string>26.0</string>
   <key>LSUIElement</key><true/>
-  <key>NSMicrophoneUsageDescription</key><string>読書メモを録音し、このMacに保存します。</string>
+  <key>NSMicrophoneUsageDescription</key><string>音声をこのMac上で文字起こしし、カーソル位置へ入力します。</string>
 </dict>
 </plist>
